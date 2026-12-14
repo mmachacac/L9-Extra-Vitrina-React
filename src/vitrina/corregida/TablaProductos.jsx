@@ -24,8 +24,8 @@ export default function TablaProductos({ productos, onBorrar }) {
         </tr>
       </thead>
       <tbody>
-        {productos.map((producto, index) => (
-          <FilaProducto key={index} producto={producto} onBorrar={onBorrar} />
+        {productos.map((producto) => (
+          <FilaProducto key={producto.id} producto={producto} onBorrar={onBorrar} />
         ))}
       </tbody>
     </table>
