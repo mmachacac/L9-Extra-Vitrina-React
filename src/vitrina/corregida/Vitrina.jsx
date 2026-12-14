@@ -18,7 +18,12 @@ export default function Vitrina({ productosIniciales }) {
     );
   }
 
-  const visibles = productos.filter((producto) => producto.nombre.includes(texto.trim()));
+  const termino = texto.trim().toLowerCase();
+
+  const visibles = productos.filter((producto) =>
+    producto.nombre.toLowerCase().includes(termino) ||
+    producto.descripcion.toLowerCase().includes(termino)
+  );
 
   return (
     <section aria-labelledby="titulo-vitrina">
