@@ -4,6 +4,13 @@ import FilaProducto from "./FilaProducto.jsx";
 export default function TablaProductos({ productos, onBorrar }) {
   // TODO 6. Si no hay productos, devolver <p className="alert alert-secondary">No hay productos para mostrar.</p>
   //         en lugar de la tabla.
+  if (productos.length === 0) {
+    return (
+      <p className="alert alert-secondary">
+        No hay productos para mostrar.
+      </p>
+    );
+  }
 
   return (
     <table className="table table-striped table-hover align-middle">
@@ -21,7 +28,11 @@ export default function TablaProductos({ productos, onBorrar }) {
         {/* TODO 7. Cada FilaProducto necesita una key. ¿Cuál? Piensen qué pasa con la casilla «Revisado»
                     de una fila cuando se borra la fila de ARRIBA. (Pista: la guía del aula usa el código del artículo.) */}
         {productos.map((producto) => (
-          <FilaProducto producto={producto} onBorrar={onBorrar} />
+          <FilaProducto
+            key={producto.id}
+            producto={producto}
+            onBorrar={onBorrar}
+          />
         ))}
       </tbody>
     </table>
